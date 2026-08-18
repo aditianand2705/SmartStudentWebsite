@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Subjects - Smart Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ==================== WEBSITE HEADER ==================== -->
+<header class="top-header">
+    <div class="logo-area">
+        <!-- 1. Add Hamburger Button to Header -->
+        <button class="hamburger-btn" id="menuToggle" onclick="document.getElementById('portalSidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('active');">☰</button>
+
+        <span class="logo-icon">🎓</span>
+        <div>
+            <h1>Smart Student Management System</h1>
+            <p>Student Academic Management Portal</p>
+        </div>
+    </div>
+</header>
+
+<!-- 2. Add Sidebar Overlay Backdrop -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="document.getElementById('portalSidebar').classList.remove('open'); this.classList.remove('active');"></div>
+
+<!-- ==================== SIDEBAR ==================== -->
+<!-- 3. Ensure nav has id="portalSidebar" -->
+<nav class="sidebar" id="portalSidebar">
+    <a href="index.html" class="nav-link">🏠 Dashboard</a>
+    <a href="students.html" class="nav-link">👨‍🎓 Students</a>
+    <a href="subjects.html" class="nav-link">📚 Subjects</a>
+    <a href="attendance.html" class="nav-link">📅 Attendance</a>
+    <a href="marks.html" class="nav-link">📝 Marks</a>
+    <a href="analytics.html" class="nav-link">📊 Analytics</a>
+</nav>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+
+<main class="main-content">
+
+    <h2>Subjects</h2>
+
+
+    <!-- ==================== ADD SUBJECT ==================== -->
+
+    <section>
+
+        <h3>Add Subject</h3>
+
+        <form id="subjectForm">
+
+            <input
+                type="text"
+                id="subjectName"
+                placeholder="Subject Name"
+                required
+            >
+
+            <input
+                type="text"
+                id="subjectCode"
+                placeholder="Subject Code"
+                required
+            >
+
+            <button type="submit">
+                Add Subject
+            </button>
+
+        </form>
+
+        <p id="subjectMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- ==================== SUBJECT RECORDS ==================== -->
+
+    <section>
+
+        <h3>Subject Records</h3>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Subject Name</th>
+
+                    <th>Subject Code</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="subjectTableBody"></tbody>
+
+        </table>
+
+    </section>
+
+
+</main>
+
+
+<!-- ==================== JAVASCRIPT ==================== -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

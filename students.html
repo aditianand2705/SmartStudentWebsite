@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Students - Smart Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ==================== WEBSITE HEADER ==================== -->
+<header class="top-header">
+    <div class="logo-area">
+        <!-- 1. Add Hamburger Button to Header -->
+        <button class="hamburger-btn" id="menuToggle" onclick="document.getElementById('portalSidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('active');">☰</button>
+
+        <span class="logo-icon">🎓</span>
+        <div>
+            <h1>Smart Student Management System</h1>
+            <p>Student Academic Management Portal</p>
+        </div>
+    </div>
+</header>
+
+<!-- 2. Add Sidebar Overlay Backdrop -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="document.getElementById('portalSidebar').classList.remove('open'); this.classList.remove('active');"></div>
+
+<!-- ==================== SIDEBAR ==================== -->
+<!-- 3. Ensure nav has id="portalSidebar" -->
+<nav class="sidebar" id="portalSidebar">
+    <a href="index.html" class="nav-link">🏠 Dashboard</a>
+    <a href="students.html" class="nav-link">👨‍🎓 Students</a>
+    <a href="subjects.html" class="nav-link">📚 Subjects</a>
+    <a href="attendance.html" class="nav-link">📅 Attendance</a>
+    <a href="marks.html" class="nav-link">📝 Marks</a>
+    <a href="analytics.html" class="nav-link">📊 Analytics</a>
+</nav>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+
+<main class="main-content">
+
+    <h2>Students</h2>
+
+    <!-- ==================== ADD STUDENT ==================== -->
+
+    <section>
+
+        <h3>Add Student</h3>
+
+        <form id="studentForm">
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Student Name"
+                required
+            >
+
+            <input
+                type="email"
+                id="studentEmail"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="text"
+                id="studentDepartment"
+                placeholder="Department"
+                required
+            >
+
+            <input
+                type="number"
+                id="studentSemester"
+                min="1"
+                placeholder="Semester"
+                required
+            >
+
+            <input
+                type="text"
+                id="studentPhone"
+                placeholder="Phone"
+                required
+            >
+
+            <button type="submit">
+                Add Student
+            </button>
+
+        </form>
+
+        <p id="message" class="message"></p>
+
+    </section>
+
+
+    <!-- ==================== SEARCH ==================== -->
+
+    <section>
+
+        <h3>Search Students</h3>
+
+        <div class="search-row">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by ID or Name"
+            >
+
+            <button
+                type="button"
+                id="searchButton"
+            >
+                Search
+            </button>
+
+            <button
+                type="button"
+                id="showAllButton"
+            >
+                Show All
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================== STUDENT FILTERS ==================== -->
+
+    <section>
+
+        <h3>Filters</h3>
+
+        <div class="filter-row">
+
+            <label>
+
+                Department:
+
+                <select id="departmentFilter">
+
+                    <option value="">
+                        All Departments
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+
+                Semester:
+
+                <select id="semesterFilter">
+
+                    <option value="">
+                        All Semesters
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+
+                Attendance:
+
+                <select id="attendanceFilter">
+
+                    <option value="">
+                        All Students
+                    </option>
+
+                    <option value="good">
+                        75% and Above
+                    </option>
+
+                    <option value="low">
+                        Below 75%
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <button
+                type="button"
+                id="applyFilterButton"
+            >
+                Apply Filters
+            </button>
+
+
+            <button
+                type="button"
+                id="clearFilterButton"
+            >
+                Clear Filters
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================== UPDATE STUDENT ==================== -->
+
+    <section>
+
+        <h3>Update Student</h3>
+
+        <div class="form-grid">
+
+            <input
+                type="number"
+                id="updateStudentId"
+                placeholder="Student ID"
+            >
+
+            <input
+                type="text"
+                id="updateStudentName"
+                placeholder="New Name"
+            >
+
+            <input
+                type="email"
+                id="updateStudentEmail"
+                placeholder="New Email"
+            >
+
+            <input
+                type="text"
+                id="updateStudentDepartment"
+                placeholder="New Department"
+            >
+
+            <input
+                type="number"
+                id="updateStudentSemester"
+                min="1"
+                placeholder="New Semester"
+            >
+
+            <input
+                type="text"
+                id="updateStudentPhone"
+                placeholder="New Phone"
+            >
+
+        </div>
+
+        <button
+            type="button"
+            id="updateButton"
+        >
+            Update Student
+        </button>
+
+        <p id="updateMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- ==================== STUDENTS TABLE ==================== -->
+
+    <section>
+
+        <h3>Student Records</h3>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                    <th>Department</th>
+
+                    <th>Semester</th>
+
+                    <th>Phone</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="studentTableBody"></tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+
+<!-- ==================== JAVASCRIPT ==================== -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

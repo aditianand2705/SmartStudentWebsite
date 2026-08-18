@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+    if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+        window.location.href = "login.html";
+    }
+    </script>
+</head>
+<body>
+   <!-- ==================== WEBSITE HEADER ==================== -->
+<header class="top-header">
+    <div class="logo-area">
+        <!-- 1. ADD onclick HERE -->
+        <button class="hamburger-btn" id="menuToggle" onclick="document.getElementById('portalSidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('active');">☰</button>
+
+        <span class="logo-icon">🎓</span>
+        <div>
+            <h1>Smart Student Management System</h1>
+            <p>Student Academic Management Portal</p>
+        </div>
+    </div>
+</header>
+
+<!-- 2. ADD onclick HERE -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="document.getElementById('portalSidebar').classList.remove('open'); this.classList.remove('active');"></div>
+
+<!-- ==================== SIDEBAR ==================== -->
+<nav class="sidebar" id="portalSidebar">
+    <a href="index.html" class="nav-link active">🏠 Dashboard</a>
+    <a href="students.html" class="nav-link">👨‍🎓 Students</a>
+    <a href="subjects.html" class="nav-link">📚 Subjects</a>
+    <a href="attendance.html" class="nav-link">📅 Attendance</a>
+    <a href="marks.html" class="nav-link">📝 Marks</a>
+    <a href="analytics.html" class="nav-link">📊 Analytics</a>
+</nav>
+    <!-- ==================== MAIN WEBSITE CONTENT ==================== -->
+    <main class="main-content">
+
+        <!-- ==================== DASHBOARD ==================== -->
+        <section id="dashboardSection">
+            <h2>Dashboard</h2>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Total Students</h3>
+                    <p id="totalStudents">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Total Subjects</h3>
+                    <p id="totalSubjects">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Average Marks</h3>
+                    <p id="averageMarks">0%</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Average Attendance</h3>
+                    <p id="averageAttendance">0%</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Below 75% Attendance</h3>
+                    <p id="lowAttendanceStudents">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Failed Students</h3>
+                    <p id="failedStudents">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STUDENTS ==================== -->
+        <section>
+            <h2>Students</h2>
+
+            <form id="studentForm">
+                <input type="text" id="studentName" placeholder="Student Name" required>
+                <input type="email" id="studentEmail" placeholder="Email" required>
+                <input type="text" id="studentDepartment" placeholder="Department" required>
+                <input type="number" id="studentSemester" min="1" placeholder="Semester" required>
+                <input type="text" id="studentPhone" placeholder="Phone" required>
+                <button type="submit">Add Student</button>
+            </form>
+            <p id="message" class="message"></p>
+
+            <div class="search-row">
+                <input type="text" id="searchInput" placeholder="Search by ID or Name">
+                <button type="button" id="searchButton">Search</button>
+                <button type="button" id="showAllButton">Show All</button>
+            </div>
+
+            <!-- ==================== STUDENT FILTERS ==================== -->
+            <div class="filter-row">
+                <label>
+                    Department:
+                    <select id="departmentFilter">
+                        <option value="">All Departments</option>
+                    </select>
+                </label>
+
+                <label>
+                    Semester:
+                    <select id="semesterFilter">
+                        <option value="">All Semesters</option>
+                    </select>
+                </label>
+
+                <label>
+                    Attendance:
+                    <select id="attendanceFilter">
+                        <option value="">All Students</option>
+                        <option value="good">75% and Above</option>
+                        <option value="low">Below 75%</option>
+                    </select>
+                </label>
+
+                <button type="button" id="applyFilterButton">
+                    Apply Filters
+                </button>
+
+                <button type="button" id="clearFilterButton">
+                    Clear Filters
+                </button>
+            </div>
+
+            <h3>Update Student</h3>
+            <div class="form-grid">
+                <input type="number" id="updateStudentId" placeholder="Student ID">
+                <input type="text" id="updateStudentName" placeholder="New Name">
+                <input type="email" id="updateStudentEmail" placeholder="New Email">
+                <input type="text" id="updateStudentDepartment" placeholder="New Department">
+                <input type="number" id="updateStudentSemester" min="1" placeholder="New Semester">
+                <input type="text" id="updateStudentPhone" placeholder="New Phone">
+            </div>
+            <button type="button" id="updateButton">Update Student</button>
+            <p id="updateMessage" class="message"></p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Semester</th>
+                        <th>Phone</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody"></tbody>
+            </table>
+        </section>
+
+        <!-- ==================== STUDENT PROFILE ==================== -->
+        <section id="studentProfileSection" style="display: none;">
+            <h2>Student Profile</h2>
+
+            <div id="studentProfileDetails"></div>
+
+            <h3>Attendance</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Present Days</th>
+                        <th>Absent Days</th>
+                        <th>Half Days</th>
+                        <th>Total Days</th>
+                        <th>Attendance Percentage</th>
+                    </tr>
+                </thead>
+                <tbody id="profileAttendanceBody"></tbody>
+            </table>
+
+            <h3>Marks</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Code</th>
+                        <th>Marks</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="profileMarksBody"></tbody>
+            </table>
+
+            <h3 id="profileAverageMarks">Average Marks: 0%</h3>
+
+            <button type="button" onclick="closeStudentProfile()">
+                Close Profile
+            </button>
+        </section>
+
+        <!-- ==================== PERFORMANCE ANALYSIS ==================== -->
+        <section id="performanceSection">
+            <h2>Performance Analysis</h2>
+
+            <div class="chart-container">
+                <h3>Student Average Marks</h3>
+                <canvas id="studentAverageChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Subject Average Marks</h3>
+                <canvas id="subjectAverageChart"></canvas>
+            </div>
+
+            <div class="chart-container small-chart">
+                <h3>Grade Distribution</h3>
+                <canvas id="gradeDistributionChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Attendance vs Average Marks</h3>
+                <canvas id="attendanceMarksChart"></canvas>
+            </div>
+        </section>
+
+        <!-- ==================== SUBJECTS ==================== -->
+        <section>
+            <h2>Subjects</h2>
+
+            <form id="subjectForm">
+                <input type="text" id="subjectName" placeholder="Subject Name" required>
+                <input type="text" id="subjectCode" placeholder="Subject Code" required>
+                <button type="submit">Add Subject</button>
+            </form>
+
+            <p id="subjectMessage" class="message"></p>
+
+            <h3>Subjects Table</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Subject Name</th>
+                        <th>Subject Code</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="subjectTableBody"></tbody>
+            </table>
+        </section>
+
+        <!-- ==================== ATTENDANCE ==================== -->
+        <section>
+            <h2>Attendance</h2>
+
+            <form id="attendanceForm">
+                <select id="attendanceStudentSelect" required>
+                    <option value="">Select Student</option>
+                </select>
+
+                <input type="date" id="attendanceDate" required>
+
+                <select id="attendanceStatus" required>
+                    <option value="">Select Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                    <option value="Half Day">Half Day</option>
+                </select>
+
+                <button type="submit">Add Attendance</button>
+            </form>
+            <p id="attendanceMessage" class="message"></p>
+
+            <h3>Attendance Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTableBody"></tbody>
+            </table>
+
+            <h3>Attendance Percentage Summary</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Present Days</th>
+                        <th>Absent Days</th>
+                        <th>Half Days</th>
+                        <th>Total Days</th>
+                        <th>Attendance Percentage</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceSummaryBody"></tbody>
+            </table>
+        </section>
+
+        <!-- ==================== MARKS ==================== -->
+        <section>
+            <h2>Marks</h2>
+
+            <form id="marksForm">
+                <select id="marksStudentSelect" required>
+                    <option value="">Select Student</option>
+                </select>
+
+                <select id="marksSubjectSelect" required>
+                    <option value="">Select Subject</option>
+                </select>
+
+                <input type="number" id="marksObtained" min="0" max="100" placeholder="Marks (0-100)" required>
+
+                <button type="submit">Add Marks</button>
+            </form>
+            <p id="marksMessage" class="message"></p>
+
+            <h3>Marks Table</h3>
+
+            <!-- ==================== MARKS FILTERS ==================== -->
+            <div class="filter-row">
+                <label>
+                    Subject:
+                    <select id="marksSubjectFilter">
+                        <option value="">All Subjects</option>
+                    </select>
+                </label>
+
+                <label>
+                    Grade:
+                    <select id="marksGradeFilter">
+                        <option value="">All Grades</option>
+                    </select>
+                </label>
+
+                <button type="button" id="applyMarksFilterButton">
+                    Apply Filter
+                </button>
+
+                <button type="button" id="clearMarksFilterButton">
+                    Clear Filter
+                </button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Subject</th>
+                        <th>Code</th>
+                        <th>Marks</th>
+                        <th>Grade</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="marksTableBody"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- ==================== WEBSITE HEADER ==================== -->
+<header class="top-header">
+    <div class="logo-area">
+        <!-- 1. Add Hamburger Button to Header -->
+        <button class="hamburger-btn" id="menuToggle" onclick="document.getElementById('portalSidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('active');">☰</button>
+
+        <span class="logo-icon">🎓</span>
+        <div>
+            <h1>Smart Student Management System</h1>
+            <p>Student Academic Management Portal</p>
+        </div>
+    </div>
+</header>
+
+<!-- 2. Add Sidebar Overlay Backdrop -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="document.getElementById('portalSidebar').classList.remove('open'); this.classList.remove('active');"></div>
+
+<!-- ==================== SIDEBAR ==================== -->
+<!-- 3. Ensure nav has id="portalSidebar" -->
+<nav class="sidebar" id="portalSidebar">
+    <a href="index.html" class="nav-link">🏠 Dashboard</a>
+    <a href="students.html" class="nav-link">👨‍🎓 Students</a>
+    <a href="subjects.html" class="nav-link">📚 Subjects</a>
+    <a href="attendance.html" class="nav-link">📅 Attendance</a>
+    <a href="marks.html" class="nav-link">📝 Marks</a>
+    <a href="analytics.html" class="nav-link">📊 Analytics</a>
+</nav>
+
+    <h1>Analytics</h1>
+
+    <section id="dashboardSection">
+
+        <h2>Student Average Marks</h2>
+
+        <div class="chart-container">
+            <canvas id="studentAverageChart"></canvas>
+        </div>
+
+
+        <h2>Subject Average Marks</h2>
+
+        <div class="chart-container">
+            <canvas id="subjectAverageChart"></canvas>
+        </div>
+
+
+        <h2>Grade Distribution</h2>
+
+        <div class="chart-container">
+            <canvas id="gradeDistributionChart"></canvas>
+        </div>
+
+
+        <h2>Attendance vs Marks</h2>
+
+        <div class="chart-container">
+            <canvas id="attendanceMarksChart"></canvas>
+        </div>
+
+    </section>
+
+</body>
+</html>

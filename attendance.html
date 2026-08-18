@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance - Smart Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ==================== WEBSITE HEADER ==================== -->
+<header class="top-header">
+    <div class="logo-area">
+        <!-- 1. Add Hamburger Button to Header -->
+        <button class="hamburger-btn" id="menuToggle" onclick="document.getElementById('portalSidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('active');">☰</button>
+
+        <span class="logo-icon">🎓</span>
+        <div>
+            <h1>Smart Student Management System</h1>
+            <p>Student Academic Management Portal</p>
+        </div>
+    </div>
+</header>
+
+<!-- 2. Add Sidebar Overlay Backdrop -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="document.getElementById('portalSidebar').classList.remove('open'); this.classList.remove('active');"></div>
+
+<!-- ==================== SIDEBAR ==================== -->
+<!-- 3. Ensure nav has id="portalSidebar" -->
+<nav class="sidebar" id="portalSidebar">
+    <a href="index.html" class="nav-link">🏠 Dashboard</a>
+    <a href="students.html" class="nav-link">👨‍🎓 Students</a>
+    <a href="subjects.html" class="nav-link">📚 Subjects</a>
+    <a href="attendance.html" class="nav-link">📅 Attendance</a>
+    <a href="marks.html" class="nav-link">📝 Marks</a>
+    <a href="analytics.html" class="nav-link">📊 Analytics</a>
+</nav>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+
+<main class="main-content">
+
+    <h2>Attendance</h2>
+
+
+    <!-- ==================== ADD ATTENDANCE ==================== -->
+
+    <section>
+
+        <h3>Mark Attendance</h3>
+
+        <form id="attendanceForm">
+
+            <select id="attendanceStudentSelect" required>
+
+                <option value="">
+                    Select Student
+                </option>
+
+            </select>
+
+
+            <input
+                type="date"
+                id="attendanceDate"
+                required
+            >
+
+
+            <select id="attendanceStatus" required>
+
+                <option value="">
+                    Select Status
+                </option>
+
+                <option value="Present">
+                    Present
+                </option>
+
+                <option value="Absent">
+                    Absent
+                </option>
+
+                <option value="Half Day">
+                    Half Day
+                </option>
+
+            </select>
+
+
+            <button type="submit">
+                Add Attendance
+            </button>
+
+        </form>
+
+        <p id="attendanceMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- ==================== ATTENDANCE RECORDS ==================== -->
+
+    <section>
+
+        <h3>Attendance Records</h3>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Student Name</th>
+
+                    <th>Date</th>
+
+                    <th>Status</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="attendanceTableBody"></tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- ==================== ATTENDANCE SUMMARY ==================== -->
+
+    <section>
+
+        <h3>Attendance Percentage Summary</h3>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Student ID</th>
+
+                    <th>Student Name</th>
+
+                    <th>Present Days</th>
+
+                    <th>Absent Days</th>
+
+                    <th>Half Days</th>
+
+                    <th>Total Days</th>
+
+                    <th>Attendance Percentage</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="attendanceSummaryBody"></tbody>
+
+        </table>
+
+    </section>
+
+
+</main>
+
+
+<!-- ==================== JAVASCRIPT ==================== -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Marks - Smart Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ==================== WEBSITE HEADER ==================== -->
+<header class="top-header">
+    <div class="logo-area">
+        <!-- 1. Add Hamburger Button to Header -->
+        <button class="hamburger-btn" id="menuToggle" onclick="document.getElementById('portalSidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('active');">☰</button>
+
+        <span class="logo-icon">🎓</span>
+        <div>
+            <h1>Smart Student Management System</h1>
+            <p>Student Academic Management Portal</p>
+        </div>
+    </div>
+</header>
+
+<!-- 2. Add Sidebar Overlay Backdrop -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="document.getElementById('portalSidebar').classList.remove('open'); this.classList.remove('active');"></div>
+
+<!-- ==================== SIDEBAR ==================== -->
+<!-- 3. Ensure nav has id="portalSidebar" -->
+<nav class="sidebar" id="portalSidebar">
+    <a href="index.html" class="nav-link">🏠 Dashboard</a>
+    <a href="students.html" class="nav-link">👨‍🎓 Students</a>
+    <a href="subjects.html" class="nav-link">📚 Subjects</a>
+    <a href="attendance.html" class="nav-link">📅 Attendance</a>
+    <a href="marks.html" class="nav-link">📝 Marks</a>
+    <a href="analytics.html" class="nav-link">📊 Analytics</a>
+</nav>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+
+<main class="main-content">
+
+    <h2>Marks</h2>
+
+
+    <!-- ==================== ADD MARKS ==================== -->
+
+    <section>
+
+        <h3>Add Marks</h3>
+
+        <form id="marksForm">
+
+            <select id="marksStudentSelect" required>
+
+                <option value="">
+                    Select Student
+                </option>
+
+            </select>
+
+
+            <select id="marksSubjectSelect" required>
+
+                <option value="">
+                    Select Subject
+                </option>
+
+            </select>
+
+
+            <input
+                type="number"
+                id="marksObtained"
+                min="0"
+                max="100"
+                placeholder="Marks (0-100)"
+                required
+            >
+
+
+            <button type="submit">
+                Add Marks
+            </button>
+
+        </form>
+
+        <p id="marksMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- ==================== MARKS FILTERS ==================== -->
+
+    <section>
+
+        <h3>Filters</h3>
+
+        <div class="filter-row">
+
+            <label>
+
+                Subject:
+
+                <select id="marksSubjectFilter">
+
+                    <option value="">
+                        All Subjects
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+
+                Grade:
+
+                <select id="marksGradeFilter">
+
+                    <option value="">
+                        All Grades
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <button
+                type="button"
+                id="applyMarksFilterButton"
+            >
+                Apply Filter
+            </button>
+
+
+            <button
+                type="button"
+                id="clearMarksFilterButton"
+            >
+                Clear Filter
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================== MARKS RECORDS ==================== -->
+
+    <section>
+
+        <h3>Marks Records</h3>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Student</th>
+
+                    <th>Subject</th>
+
+                    <th>Code</th>
+
+                    <th>Marks</th>
+
+                    <th>Grade</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="marksTableBody"></tbody>
+
+        </table>
+
+    </section>
+
+
+</main>
+
+
+<!-- ==================== JAVASCRIPT ==================== -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
